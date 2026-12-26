@@ -4,7 +4,7 @@
 
 A local-first pre-refresh checker for analysts receiving recurring exports from CRM, billing, HRIS or ecommerce systems. It verifies a file against an explicit data contract and produces a reviewable JSON decision: **PASS**, **REVIEW** or **BLOCK**. No database, account, API key, third-party package or cloud upload is required to run it.
 
-[Open the standalone browser demo](index.html) or download `index.html` and open it locally. Use only data you are authorized to inspect.
+[Try the live browser demo](https://leelasaivenkat.github.io/driftgate/) or download [`index.html`](index.html) and open it locally. Use only data you are authorized to inspect.
 
 ## Business problem
 
@@ -121,7 +121,7 @@ node --test tests/*.test.js
 python3 tests/independent_oracle.py
 ```
 
-The GitHub Actions workflow runs these commands and verifies that rebuilding leaves the standalone HTML unchanged. These constituent commands were run locally. A provisioned GitHub Actions execution and actual browser render were not verified during initial development. The optional `scripts/browser-smoke.js` needs Playwright and a local Chromium executable; the development host did not have the Chromium binary. This limitation is not hidden or represented as a successful browser test.
+The GitHub Actions workflow runs these commands and verifies that rebuilding leaves the standalone HTML unchanged. These constituent commands were run locally. The GitHub Pages deployment from commit `c1e5781` succeeded. A real Chromium session verified all five example decisions, a downloaded JSON report with the 47.99 total, stale-evidence invalidation after editing, and a blocked one-record export. The separate CI verification workflow was enabled after its initial upload; its hosted execution is not yet verified. The optional `scripts/browser-smoke.js` needs Playwright and a local Chromium executable; the development host did not have the Chromium binary. This limitation is not hidden or represented as a successful browser test.
 
 ## Limitations and safe use
 
