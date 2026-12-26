@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DriftGate | CSV refresh preflight</title>
+<style>
+:root{color-scheme:light;--ink:#182c35;--muted:#596e76;--line:#dae3e5;--sea:#146759;--background:#f0f4f3;--pass:#146759;--block:#a72c39;--review:#915b08;--panel:#fff}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--ink);font:15px/1.52 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#102d33;color:#ecf7f4;padding:27px max(24px,calc((100vw - 1180px)/2));border-bottom:5px solid #3eae97}header .top{display:flex;justify-content:space-between;align-items:center;gap:16px}h1{font-size:clamp(30px,4vw,43px);line-height:1.15;margin:12px 0 8px;letter-spacing:-1.7px}header p{max-width:700px;color:#d1e7df;margin:0}.mark{font-weight:760;letter-spacing:.13em;font-size:12px;text-transform:uppercase}.local{font-size:12px;border:1px solid #6f9b94;border-radius:20px;padding:6px 10px;white-space:nowrap}main{max-width:1180px;margin:auto;padding:24px 24px 44px}.intro{display:flex;gap:18px;align-items:start;justify-content:space-between;margin-bottom:18px;font-size:13px;color:var(--muted)}.intro strong{color:var(--ink)}.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px #10394209;padding:20px;margin-bottom:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.step{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);font-weight:760;display:block}h2{font-size:21px;line-height:1.2;margin:5px 0 10px;letter-spacing:-.5px}h3{font-size:16px;margin:0 0 8px}.hint{color:var(--muted);font-size:13px;margin:0 0 12px}label{display:block;font-size:13px;font-weight:690;margin:8px 0 5px}input[type=file],select,textarea{font:inherit;color:var(--ink);display:block;width:100%;border:1px solid #b9c9cc;border-radius:8px;background:#f8fbfa;padding:9px}input[type=file]{font-size:12px}textarea{resize:vertical;height:186px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;tab-size:2}textarea:focus,input:focus,select:focus,button:focus-visible{outline:3px solid #63b4a3;outline-offset:2px}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}.controls small{color:var(--muted);font-size:12px}button{color:var(--ink);border:1px solid #b9c9cc;background:white;border-radius:8px;padding:10px 15px;font:650 14px system-ui;cursor:pointer}button:hover{background:#eaf4f1}button.primary{background:#176759;color:white;border-color:#176759}button.primary:hover{background:#104d43}button:disabled{opacity:.45;cursor:not-allowed}.status{padding:18px;background:#e9f1f0;border-radius:10px;margin-bottom:15px;border-left:6px solid #77928d;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.status[data-state=PASS]{border-color:var(--pass);background:#e0f4ec}.status[data-state=BLOCK],.status[data-state=INVALID]{border-color:var(--block);background:#fbeaec}.status[data-state=REVIEW]{border-color:var(--review);background:#fdf1d9}.status strong{font-size:24px;letter-spacing:.015em}.status[data-state=PASS] strong{color:var(--pass)}.status[data-state=BLOCK] strong,.status[data-state=INVALID] strong{color:var(--block)}.status[data-state=REVIEW] strong{color:var(--review)}.status p{margin:4px 0 0;font-size:13px;max-width:710px}.badge{padding:4px 8px;font-size:11px;font-weight:760;border-radius:5px;background:#e9efee;white-space:nowrap}.badge.block,.badge.out_of_range,.badge.unavailable{color:var(--block);background:#f9e3e6}.badge.review{color:var(--review);background:#fbedd0}.badge.in_range{color:var(--sea);background:#e1f5ec}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}.stat{padding:12px 14px;background:#f4f8f7;border:1px solid var(--line);border-radius:8px;min-width:0}.stat span{display:block;font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;letter-spacing:-1px}.table-wrap{overflow-x:auto;margin-bottom:15px}table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}th{text-align:left;background:#edf3f2;color:#334d52;font-size:11px;text-transform:uppercase;letter-spacing:.055em}th,td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:650}.empty{font-size:13px;color:var(--muted);background:#f5f9f8;padding:11px 12px;border-radius:7px}.evidence{border-top:1px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.evidence summary{cursor:pointer;font-weight:650;color:var(--ink)}.note{font-size:13px;color:var(--muted);margin:12px 0 0}footer{margin:12px 0;color:var(--muted);font-size:12px}footer strong{color:var(--ink)}@media(max-width:760px){header{padding:20px}main{padding:17px 12px}.grid{grid-template-columns:1fr;gap:0}.stats{grid-template-columns:repeat(2,1fr)}.card{padding:15px}.intro{display:block}.intro span{display:block;margin:5px 0}.local{white-space:normal}.status strong{font-size:21px}}
+</style></head>
+<body><header><div class="top"><span class="mark">DG / Refresh reliability</span><span class="local">● Offline · No upload</span></div>
+<h1>DriftGate</h1><p>Catch broken CSV schemas and unexpectedly changed totals before they enter your reporting pipeline.</p></header>
+<main><div class="intro"><span><strong>Inspection only.</strong> No source edits, automated approvals or Power BI connection.</span><span>Limits: UTF-8 CSV · 5 MiB · 100,000 records · comma delimiter</span></div>
+<section class="card"><span class="step">01 / Select an example or supply files</span><h2>Run a pre-refresh check</h2>
+<div class="grid"><div><label for="scenario">Example scenarios (fictional order data)</label><select id="scenario"><option value="healthy">Healthy daily export</option><option value="schemaBreak">Renamed revenue column</option><option value="badValues">Duplicate key + invalid values</option><option value="silentDrift" selected>Silent revenue drift</option><option value="extra">Extra source column</option><option value="custom">Custom inputs</option></select>
+<label for="contractFile">Import contract (JSON)</label><input id="contractFile" type="file" accept=".json,application/json">
+<label for="contract">Contract (editable)</label><textarea id="contract" spellcheck="false" aria-label="Contract JSON"></textarea></div>
+<div><label for="csvFile">Inspect your CSV (read-only)</label><input id="csvFile" type="file" accept=".csv,text/csv,text/plain">
+<label for="csv">CSV preview / editable input</label><textarea id="csv" spellcheck="false" aria-label="CSV input"></textarea><p class="hint" id="source">All processing stays in this page. Results do not contain raw cell values.</p><p class="hint">Header matching is exact. Extra columns can be reviewed; fixed-point sums expose drift that passes type checks.</p></div></div>
+<div class="controls"><button class="primary" id="run" type="button">Inspect export</button><button id="reset" type="button">Reset example</button><small>Use an independently approved contract. A PASS is not a certification of correctness.</small></div>
+</section>
+<section class="card"><span class="step">02 / Gate result</span><h2>Preflight evidence</h2>
+<div id="result" class="status" data-state="READY" role="status" aria-live="polite"><div><strong id="decision">READY</strong><p id="summary">Choose a file or example and inspect it.</p></div><button type="button" id="download" disabled>Download JSON report</button></div>
+<div class="stats"><div class="stat"><span>Data records</span><strong id="rows">—</strong></div><div class="stat"><span>Source columns</span><strong id="cols">—</strong></div><div class="stat"><span>Blocked checks</span><strong id="blocks">—</strong></div><div class="stat"><span>Review checks</span><strong id="reviews">—</strong></div></div>
+<h3>Reconciliation totals</h3><div class="table-wrap" id="metrics"></div>
+<h3>Exceptions</h3><div class="table-wrap" id="issues"></div>
+<p class="note">Issue counts group events by rule and field; records show up to five one-based CSV record numbers (header = record 1). A quoted multiline field belongs to a single record. Totals are raw diagnostics, not reconciled accounting figures; a BLOCK remains blocking even if a total is in range.</p>
+<details class="evidence"><summary>Evidence and privacy notes</summary><p id="hashes">No report generated.</p><p>Report contains contract names, rules, record numbers, aggregate totals and SHA-256 input fingerprints when available. It omits source cell values and extra-header names, but aggregates and hashes may still be sensitive. Review before sharing.</p></details></section>
+<footer><strong>Built for:</strong> analysts receiving recurring CSV exports from CRM, HRIS, billing or ecommerce systems. Original AI-assisted portfolio utility. Synthetic examples. No data sent to a server; no native PBIX or refresh API integration.</footer>
+</main>
+<script>/*__ENGINE__*/</script>
+<script>/*__EXAMPLES__*/</script>
+<script>
+"use strict";
+const by=id=>document.getElementById(id), select=by("scenario"), csv=by("csv"), contract=by("contract"), run=by("run"), dl=by("download");
+const scenarioNames={healthy:"Healthy daily export",schemaBreak:"Renamed revenue column",badValues:"Duplicate key + invalid values",silentDrift:"Silent revenue drift",extra:"Extra source column"};
+const explanations={BLANK_HEADER:"Blank source header",DUPLICATE_HEADER:"Duplicate header",MISSING_COLUMN:"Required schema column absent",EXTRA_COLUMN:"Unexpected source column",COLUMN_ORDER:"Header order differs",ROW_COUNT:"Record count outside contract",NO_DATA:"No data records",ROW_WIDTH:"Wrong number of cells",REQUIRED_BLANK:"Required value missing",TYPE:"Invalid value type",ENUM:"Value outside allowed set",VALUE_RANGE:"Value outside permitted range",FORMULA_LIKE_TEXT:"Potential spreadsheet formula text",DUPLICATE_KEY:"Duplicate primary-key record",METRIC_RANGE:"Aggregate outside contract",METRIC_UNAVAILABLE:"Aggregate incomplete"};
+let last=null,revision=0,loading=false;
+function text(id,value){by(id).textContent=value;}
+function clearTables(){
+  by("metrics").replaceChildren();by("issues").replaceChildren();
+  for(const id of ["metrics","issues"]){const p=document.createElement("p");p.className="empty";p.textContent="No results yet.";by(id).append(p);}
+}
+function invalidate(message="Inputs changed. Run inspection again."){
+  revision++;last=null;dl.disabled=true;
+  by("result").dataset.state="READY";text("decision","READY");text("summary",message);text("hashes","No report generated.");
+  for(const id of ["rows","cols","blocks","reviews"])text(id,"—");clearTables();
+}
+function loadScenario(key){
+  if(!Object.hasOwn(scenarios,key))key="silentDrift";
+  select.value=key;contract.value=scenarios[key].contract;csv.value=scenarios[key].csv;
+  by("contractFile").value="";by("csvFile").value="";
+  text("source","Example: "+scenarioNames[key]+" · synthetic data");
+  invalidate();
+}
+function table(id,headers,rows,emptyMessage){
+  const dest=by(id);dest.replaceChildren();
+  if(!rows.length){const p=document.createElement("p");p.className="empty";p.textContent=emptyMessage;dest.append(p);return;}
+  const t=document.createElement("table"),thead=document.createElement("thead"),tr=document.createElement("tr"),body=document.createElement("tbody");
+  for(const h of headers){const th=document.createElement("th");th.scope="col";th.textContent=h;tr.append(th);}thead.append(tr);t.append(thead);
+  for(const row of rows){const rr=document.createElement("tr");for(const v of row){const td=document.createElement("td");if(v&&typeof v==="object"){const sp=document.createElement("span");sp.className="badge "+v.style;sp.textContent=v.text;td.append(sp);}else td.textContent=v===null?"—":String(v);rr.append(td);}body.append(rr);}t.append(body);dest.append(t);
+}
+async function digest(raw){
+  if(!globalThis.crypto?.subtle)return null;
+  try{const b=await globalThis.crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw));return Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,"0")).join("");}catch(_){return null;}
+}
+function render(report){
+  last=report;dl.disabled=false;by("result").dataset.state=report.decision;text("decision",report.decision);
+  text("summary",{PASS:"The supplied CSV meets the configured checks. Continue only under your normal approval process.",BLOCK:"Hold the refresh. Resolve the blocking evidence with the data owner and rerun.",REVIEW:"Do not auto-release. Review the flagged changes, adjust the approved contract if appropriate, and rerun."}[report.decision]);
+  text("rows",report.rows);text("cols",report.columns);text("blocks",report.issues.filter(x=>x.severity==="BLOCK").length);text("reviews",report.issues.filter(x=>x.severity==="REVIEW").length);
+  table("metrics",["Metric","Status","Observed total","Expected minimum","Expected maximum"],report.metrics.map(x=>[x.name,{text:x.status.replaceAll("_"," "),style:x.status.toLowerCase()},x.total,x.min,x.max]),"No reconciliation totals configured.");
+  table("issues",["Rule","Severity","Field","Events","Example records"],report.issues.map(x=>[explanations[x.code]||x.code,{text:x.severity,style:x.severity.toLowerCase()},x.field,x.count,x.records.join(", ")||"—"]),"No exceptions identified by the configured checks.");
+  text("hashes",report.sha256? "SHA-256 (UTF-8 editor text) · contract: "+report.sha256.contract+" · CSV: "+report.sha256.csv:"Fingerprints unavailable in this browser context.");
+}
+async function inspect(){
+  if(loading)return;
+  const token=++revision, raw=csv.value, conf=contract.value;
+  last=null;dl.disabled=true;run.disabled=true;
+  try{
+    const report=DriftGate.inspect(raw,DriftGate.parseContract(conf));
+    const [a,b]=await Promise.all([digest(conf),digest(raw)]);if(token!==revision)return;
+    if(a&&b)report.sha256={contract:a,csv:b,representation:"UTF-8 editor text"};
+    render(report);
+  }catch(e){
+    if(token!==revision)return;invalidate("Input could not be interpreted. No gate report generated.");
+    by("result").dataset.state="INVALID";text("decision","INVALID");text("summary",e.message);
+  }finally{run.disabled=false;}
+}
+function markCustom(){select.value="custom";text("source","Custom input · no upload");invalidate();}
+select.addEventListener("change",()=>{if(select.value==="custom")markCustom();else loadScenario(select.value);});
+csv.addEventListener("input",markCustom);contract.addEventListener("input",markCustom);
+let fileToken=0;
+async function importFile(event,target,limit){
+  const file=event.target.files[0];if(!file)return;
+  const token=++fileToken;markCustom();const startRevision=revision;loading=true;run.disabled=true;
+  try{
+    if(file.size>limit)throw Error("Selected file exceeds the input size limit.");
+    const bytes=new Uint8Array(await file.arrayBuffer());if(token!==fileToken||startRevision!==revision)return;
+    target.value=DriftGate.decode(bytes);invalidate("File imported. Run inspection again.");
+  }catch(e){if(token!==fileToken||startRevision!==revision)return;target.value="";invalidate();by("result").dataset.state="INVALID";text("decision","INVALID");text("summary",e.message);}
+  finally{if(token===fileToken){loading=false;run.disabled=false;}event.target.value="";}
+}
+by("contractFile").addEventListener("change",e=>importFile(e,contract,256000));
+by("csvFile").addEventListener("change",e=>importFile(e,csv,DriftGate.limits.MAX_BYTES));
+run.addEventListener("click",inspect);
+by("reset").addEventListener("click",()=>{fileToken++;loading=false;run.disabled=false;loadScenario("silentDrift");return inspect();});
+dl.addEventListener("click",()=>{if(!last)return;const blob=new Blob([JSON.stringify(last,null,2)+"\n"],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="driftgate-report.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+loadScenario("silentDrift");inspect();
+</script></body></html>
