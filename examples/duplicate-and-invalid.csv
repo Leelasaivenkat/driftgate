@@ -1,0 +1,5 @@
+order_id,order_date,channel,units,net_amount
+ORD-001,2026-12-26,Web,2,125.50
+ORD-002,2026-02-30,Store,1,99.00
+ORD-001,2026-12-26,Partner,3,N/A
+ORD-004,2026-12-26,WHOLESALE,0,75.25

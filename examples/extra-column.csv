@@ -1,0 +1,5 @@
+order_id,order_date,channel,units,net_amount,export_note
+ORD-001,2026-12-26,Web,2,125.50,new
+ORD-002,2026-12-26,Store,1,99.00,new
+ORD-003,2026-12-26,Partner,3,180.25,new
+ORD-004,2026-12-26,Web,1,75.25,new

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "Daily order export v1",
+  "columns": [
+    {"name":"order_id","type":"string","required":true},
+    {"name":"order_date","type":"date","required":true},
+    {"name":"channel","type":"enum","required":true,"allowed":["Web","Store","Partner"]},
+    {"name":"units","type":"integer","required":true,"min":"1","max":"20"},
+    {"name":"net_amount","type":"decimal","required":true,"scale":2,"min":"0.00","max":"5000.00"}
+  ],
+  "primaryKey":["order_id"],
+  "allowExtra":true,
+  "strictOrder":false,
+  "rowCount":{"min":4,"max":6},
+  "metrics":[{"name":"Net revenue","column":"net_amount","min":"400.00","max":"600.00"}]
+}
