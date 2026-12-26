@@ -1,0 +1,13 @@
+{
+  "name": "driftgate-csv-preflight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependency-free, local-first CSV schema and reconciliation preflight",
+  "license": "MIT",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "build": "node scripts/build-demo.js",
+    "test": "node --test tests/*.test.js",
+    "oracle": "python3 tests/independent_oracle.py"
+  }
+}
