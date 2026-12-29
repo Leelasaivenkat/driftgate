@@ -1,5 +1,7 @@
 # DriftGate
 
+**Actual workflow video:** [Watch the captioned terminal walkthrough (MP4)](docs/project-walkthrough.mp4) — Actual CSV contract checks: pass, block and review decisions. Recorded local interaction with synthetic data; no narration.
+
 **Keep broken CSV exports out of your reporting pipeline.**
 
 A local-first pre-refresh checker for analysts receiving recurring exports from CRM, billing, HRIS or ecommerce systems. It verifies a file against an explicit data contract and produces a reviewable JSON decision: **PASS**, **REVIEW** or **BLOCK**. No database, account, API key, third-party package or cloud upload is required to run it.
